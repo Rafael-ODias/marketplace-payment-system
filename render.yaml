@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: marketplace-payment-payment
+    env: docker
+    dockerfilePath: payment_service/Dockerfile
+    branch: main
+    plan: free
+
+  - type: web
+    name: marketplace-payment-checkout
+    env: docker
+    dockerfilePath: checkout_service/Dockerfile
+    branch: main
+    plan: free
+    envVars:
+      - key: PAYMENT_URL
+        value: https://marketplace-payment-payment.onrender.com/pay
+
+  - type: web
+    name: marketplace-payment-frontend
+    env: docker
+    dockerfilePath: frontend/Dockerfile
+    branch: main
+    plan: free
